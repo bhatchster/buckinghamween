@@ -830,6 +830,51 @@
     <p style="margin-top:2rem;font-size:0.85rem;color:var(--tan);font-family:'Special Elite',cursive;letter-spacing:0.1em;">
       More dates to be announced. Follow us on social for updates.
     </p>
+  </section>
+  <!-- GALLERY -->
+  <section id="gallery">
+    <p class="section-label">Gallery</p>
+    <h2>Media</h2>
+    <div class="gallery-wrap">
+      <div class="gallery-stage">
+        <iframe class="gallery-video" id="galleryVideo"
+          src="https://player.vimeo.com/video/1252752331?title=0&byline=0&portrait=0"
+          frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Previous">&#8592;</button>
+        <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Next">&#8594;</button>
+        <div class="gallery-counter"><span id="galleryCurrent">1</span> / <span id="galleryTotal">5</span></div>
+      </div>
+    </div>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script>
+      (function() {
+        var videoIds = [1252752331, 1252748874, 1173126966, 1173124085, 1191668738];
+        var current = 0;
+        var iframe = document.getElementById('galleryVideo');
+        var player = new Vimeo.Player(iframe);
+        // Suppress end cards — rewind and pause when video ends
+        player.on('ended', function() {
+          player.setCurrentTime(0).then(function() { player.pause(); });
+        });
+        function show(idx) {
+          current = (idx + videoIds.length) % videoIds.length;
+          player.loadVideo(videoIds[current]).catch(function(err) {
+            console.error('Vimeo loadVideo error:', err);
+          });
+          document.getElementById('galleryCurrent').textContent = current + 1;
+        }
+        document.getElementById('galleryPrev').addEventListener('click', function() { show(current - 1); });
+        document.getElementById('galleryNext').addEventListener('click', function() { show(current + 1); });
+      })();
+    </script>
+    <div style="margin-top:1.5rem;">
+      <a href="https://www.youtube.com/@BuckinghamWeen" target="_blank" style="font-family:'Special Elite',cursive;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mustard);text-decoration:none;border-bottom:1px solid var(--mustard);padding-bottom:2px;">
+        View Full Channel on YouTube →
+      </a>
+    </div>
+  </section>
+  <!-- PAST SHOWS -->
+  <section id="past-shows">
     <p class="section-label past-shows-label">Past Shows</p>
     <div class="show-card past-show">
       <img src="thcoct3.JPEG" alt="Buckingham Ween at The Holding Company OB, October 3, 2026 show poster" style="width:100%;max-width:340px;display:block;margin-bottom:1.25rem;opacity:0.8;">
@@ -881,48 +926,6 @@
       border: 2px solid var(--mustard);
       box-shadow: 6px 6px 0 var(--rust);
     " />
-  </section>
-  <!-- GALLERY -->
-  <section id="gallery">
-    <p class="section-label">Gallery</p>
-    <h2>Media</h2>
-    <div class="gallery-wrap">
-      <div class="gallery-stage">
-        <iframe class="gallery-video" id="galleryVideo"
-          src="https://player.vimeo.com/video/1173126966?title=0&byline=0&portrait=0"
-          frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Previous">&#8592;</button>
-        <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Next">&#8594;</button>
-        <div class="gallery-counter"><span id="galleryCurrent">1</span> / <span id="galleryTotal">3</span></div>
-      </div>
-    </div>
-    <script src="https://player.vimeo.com/api/player.js"></script>
-    <script>
-      (function() {
-        var videoIds = [1173126966, 1173124085, 1191668738];
-        var current = 0;
-        var iframe = document.getElementById('galleryVideo');
-        var player = new Vimeo.Player(iframe);
-        // Suppress end cards — rewind and pause when video ends
-        player.on('ended', function() {
-          player.setCurrentTime(0).then(function() { player.pause(); });
-        });
-        function show(idx) {
-          current = (idx + videoIds.length) % videoIds.length;
-          player.loadVideo(videoIds[current]).catch(function(err) {
-            console.error('Vimeo loadVideo error:', err);
-          });
-          document.getElementById('galleryCurrent').textContent = current + 1;
-        }
-        document.getElementById('galleryPrev').addEventListener('click', function() { show(current - 1); });
-        document.getElementById('galleryNext').addEventListener('click', function() { show(current + 1); });
-      })();
-    </script>
-    <div style="margin-top:1.5rem;">
-      <a href="https://www.youtube.com/@BuckinghamWeen" target="_blank" style="font-family:'Special Elite',cursive;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mustard);text-decoration:none;border-bottom:1px solid var(--mustard);padding-bottom:2px;">
-        View Full Channel on YouTube →
-      </a>
-    </div>
   </section>
   <!-- MEMBERS -->
   <section id="members">
